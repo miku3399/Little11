@@ -17,12 +17,13 @@ The hardware check runs before hooks are installed. Other devices are left uncha
 - Preserve the native iPad 9 display dimensions and 4:3 aspect ratio.
 - Work in both portrait and landscape orientations.
 - Do not change window/view `frame`, `bounds`, `transform`, content scale, or safe-area insets.
-- Apply corner clipping only; do not import iPhone-specific screen dimensions or layout assumptions.
+- Apply corner clipping to root windows only. Do not override UIKit's `displayCornerRadius` trait, because that can make apps rearrange content based on a simulated hardware corner radius.
+- Do not import iPhone-specific screen dimensions or layout assumptions.
 
 ## What it changes
 
-- Applies a 19-point continuous corner radius to SpringBoard root windows.
-- Reports a 19-point display corner radius through UIKit so apps can account for the rounded physical display boundary.
+- Applies a 19-point continuous corner radius to SpringBoard and app root windows.
+- Clips the root-window content at the rounded display boundary without changing its layout dimensions.
 
 No preference bundle, device spoofing, status-bar changes, gestures, dock, keyboard, camera, or multitasking modifications are included.
 
