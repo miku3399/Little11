@@ -14,14 +14,10 @@ static CGFloat const kIPad9RoundCornerRadius = 19.0;
 - (void)layoutSubviews {
     %orig;
 
-    self.clipsToBounds = YES;
+    // Only clip the visual corners. Never alter bounds, frame, transform,
+    // content scale, safe-area insets, or orientation-dependent geometry.
     self._continuousCornerRadius = kIPad9RoundCornerRadius;
-}
-%end
-
-%hook SBReachabilityBackgroundView
-- (double)_displayCornerRadius {
-    return kIPad9RoundCornerRadius;
+    self.clipsToBounds = YES;
 }
 %end
 
