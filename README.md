@@ -1,6 +1,6 @@
 # iPad9Round
 
-A minimal rootless jailbreak tweak that adds continuous rounded display corners to the 9th-generation iPad without changing its native iPad geometry.
+A minimal rootless jailbreak tweak that adds continuous rounded display-corner behavior to the 9th-generation iPad while preserving its native iPad layout geometry.
 
 ## Supported device
 
@@ -12,20 +12,19 @@ A minimal rootless jailbreak tweak that adds continuous rounded display corners 
 
 The hardware check runs before hooks are installed. Other devices are left unchanged.
 
-## Layout-safety requirements
+## Native display geometry
 
-- Preserve the native iPad 9 display dimensions and 4:3 aspect ratio.
-- Work in both portrait and landscape orientations.
-- Do not change window/view `frame`, `bounds`, `transform`, content scale, or safe-area insets.
-- Apply corner clipping to root windows only. Do not override UIKit's `displayCornerRadius` trait, because that can make apps rearrange content based on a simulated hardware corner radius.
-- Do not import iPhone-specific screen dimensions or layout assumptions.
+The iPad 9 uses a 4:3 display. At the normal 2x UIKit scale, its logical screen size is 810 × 1080 points in portrait and 1080 × 810 points in landscape (orientation may be reported in the opposite order depending on the current interface orientation).
 
-## What it changes
+This tweak must not force either orientation's dimensions. It does not override `UIScreen.bounds`, `UIScreen.nativeBounds`, `UIScreen.scale`, `UIView.frame`, `UIView.bounds`, transforms, content size, or safe-area insets.
 
-- Applies a 19-point continuous corner radius to SpringBoard and app root windows.
-- Clips the root-window content at the rounded display boundary without changing its layout dimensions.
+## Corner behavior
 
-No preference bundle, device spoofing, status-bar changes, gestures, dock, keyboard, camera, or multitasking modifications are included.
+- SpringBoard: applies a 19-point continuous corner radius to its root window and clips only the visual corners.
+- UIKit: reports a 19-point display-corner trait so applications can respect the rounded display boundary.
+- Both hooks are gated to iPad 9 hardware identifiers only.
+
+The UIKit trait is not a device spoof. It does not change the device model, screen resolution, aspect ratio, orientation, or app compatibility mode. No iPhone 11 / iPhone X screen-size emulation is included.
 
 ## Build
 
