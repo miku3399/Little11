@@ -1,45 +1,36 @@
-# Little11
+# iPad9Round
 
-Simulate your older iPhone as an iPhone X by enabling iPhone X fluid gestures.
+A minimal jailbreak tweak that gives the 9th-generation iPad rounded display-corner behavior similar to iPad Pro.
 
-## Compatibility
+## Supported device
 
-iPhone 6S - iPhone X running iOS 13 or later
+- iPad (9th generation), Wi-Fi: `iPad12,1`
+- iPad (9th generation), Cellular: `iPad12,2`
+- Target OS: iPadOS 17.7
+- Jailbreak/package manager: Dopamine 3 / Sileo
+- Package format: rootless `.deb`
 
-## Features - All can be enabled/disabled in settings* :)
-* iPhone X fluid gestures.
-* iPhone X and iPad status bar.
-* iPhone X CC Grabber, Keyboard, and Homebar
-* iPhone X Device Spoofing
-* iPad Dock and Multitasking Features
-* FaceID Padlock
-* Picture In Picture
-* iPhone X rounded dock, switcher and rounded corners
-* Battery Percentage in Battery Icon
-* Bottom Inset
-* iPhone X Coversheet Shortcuts 
-* iPhone 11 Camera UI [Beta]
-* Reduce Rows
-* Lightweight with no battery drain.*
+The tweak checks the hardware identifier before applying any hooks. Other devices are left unchanged.
+
+## What it changes
+
+- Applies a fixed 19-point continuous corner radius to SpringBoard root windows.
+- Reports a 19-point display corner radius through UIKit so apps can follow the same rounded-corner geometry.
+- Keeps the corresponding reachability background corner radius in sync.
+
+No preference bundle, device spoofing, status-bar changes, gestures, dock, keyboard, camera, or multitasking modifications are included.
 
 ## Build
 
-Install [Theos](https://github.com/theos/theos).
+Build with Theos on a macOS or Linux environment with an iOS SDK installed:
 
-Clone the GitHub repository with `git clone https://github.com/ryannair05/Little11.git`.
+```sh
+make clean
+make package
+```
 
-Run `make package` and it will compile the deb in ./packages/ directory.
+The Makefile uses Theos rootless packaging for modern jailbreak environments.
 
-## Info
-Little11 is a fork of [LittleXS by me and binksxela](https://github.com/binksxela/LittleXS).
+## License
 
-Developers are free to modify and use the LittleXS source in their work in accordance with the GNU General Public License.
-
-## Credits
-* VitaTaf | [HomeGesture](https://github.com/VitaTaf/HomeGesture)
-* Andrew Wiik | [LittleX](https://github.com/andrewwiik/LittleX)
-* duraidabdul | [Neptune](https://github.com/duraidabdul/Neptune)
-* SniperGER |  [ProudLock2](https://github.com/SniperGER/ProudLock2) 
- 
-
-*All tweaks drain battery life, which is something that can not be avoided; however, Little11 drains less battery compared to similar tweaks.
+This project retains the upstream Little11 license. See [LICENSE](LICENSE).
