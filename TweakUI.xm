@@ -1,22 +1,19 @@
 #import <UIKit/UIKit.h>
 #import "DeviceCheck.h"
 
-static CGFloat const kIPad9RoundCornerRadius = 19.0;
-
-@interface _UIRootWindow : UIView
-@property (nonatomic, assign, setter=_setContinuousCornerRadius:)
-    double _continuousCornerRadius;
-@end
+// iPad 9 display-corner radius in UIKit points.
+// This is a corner trait only; it does not change UIScreen.bounds,
+// native resolution, scale, orientation, window frames, or safe areas.
+static CGFloat const kIPad9DisplayCornerRadius = 19.0;
 
 %group iPad9UIKit
 
-%hook _UIRootWindow
-- (void)layoutSubviews {
-    %orig;
-
-    // Visual clipping only. Do not change the app's iPad layout geometry.
-    self._continuousCornerRadius = kIPad9RoundCornerRadius;
-    self.clipsToBounds = YES;
+%hook UITraitCollection
+- (CGFloat)displayCornerRadius {
+    if (iPad9RoundIsSupportedDevice()) {
+        return kIPad9DisplayCornerRadius;
+    }
+    return %orig;
 }
 %end
 
