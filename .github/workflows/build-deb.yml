@@ -17,11 +17,18 @@ permissions:
 jobs:
   build-rootless-deb:
     name: Build rootless package
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Show build host
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -a
+          uname -m
 
       - name: Set up Theos
         uses: Randomblock1/theos-action@v1
