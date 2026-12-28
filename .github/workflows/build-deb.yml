@@ -1,0 +1,68 @@
+name: Build iPad9Round
+
+on:
+  push:
+    branches:
+      - ipad9-rounded-corners
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-rootless-deb:
+    name: Build rootless package
+    runs-on: macos-14
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Clean and build rootless package
+        run: |
+          set -euo pipefail
+          make clean
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          echo "Built packages:"
+          find packages -maxdepth 1 -type f -name '*.deb' -print
+          test -n "$(find packages -maxdepth 1 -type f -name '*.deb' -print -quit)"
+
+      - name: Verify Debian package metadata
+        run: |
+          set -euo pipefail
+          for package in packages/*.deb; do
+            dpkg-deb --info "$package"
+            dpkg-deb --contents "$package"
+          done
+
+      - name: Generate checksums
+        run: |
+          cd packages
+          shasum -a 256 *.deb > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload rootless deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPad9Round-rootless-deb
+          path: |
+            packages/*.deb
+            packages/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach package to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            packages/*.deb
+            packages/SHA256SUMS.txt
+          generate_release_notes: true
