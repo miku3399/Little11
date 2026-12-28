@@ -1,9 +1,9 @@
 Package: com.miku3399.ipad9round
 Name: iPad9Round
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm64
-Description: iPad 9 display corner radius adaptation for iPadOS 17.
+Description: Adjustable iPad 9 display corner radius with a minimal Settings panel.
 Maintainer: miku3399
 Author: miku3399
 Section: Tweaks
-Depends: firmware (>= 15.0), mobilesubstrate
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
