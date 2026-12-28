@@ -1,45 +1,41 @@
-# Little11
+# iPad9Round
 
-Simulate your older iPhone as an iPhone X by enabling iPhone X fluid gestures.
+A minimal rootless jailbreak tweak that adds continuous rounded display-corner behavior to the 9th-generation iPad while preserving its native iPad layout geometry.
 
-## Compatibility
+## Supported device
 
-iPhone 6S - iPhone X running iOS 13 or later
+- iPad (9th generation), Wi-Fi: `iPad12,1`
+- iPad (9th generation), Cellular: `iPad12,2`
+- Target OS: iPadOS 17.7
+- Jailbreak/package manager: Dopamine 3 / Sileo
+- Package format: rootless `.deb`
 
-## Features - All can be enabled/disabled in settings* :)
-* iPhone X fluid gestures.
-* iPhone X and iPad status bar.
-* iPhone X CC Grabber, Keyboard, and Homebar
-* iPhone X Device Spoofing
-* iPad Dock and Multitasking Features
-* FaceID Padlock
-* Picture In Picture
-* iPhone X rounded dock, switcher and rounded corners
-* Battery Percentage in Battery Icon
-* Bottom Inset
-* iPhone X Coversheet Shortcuts 
-* iPhone 11 Camera UI [Beta]
-* Reduce Rows
-* Lightweight with no battery drain.*
+The hardware check runs before hooks are installed. Other devices are left unchanged.
+
+## Native display geometry
+
+The iPad 9 uses a 4:3 display. At the normal 2x UIKit scale, its logical screen size is 810 × 1080 points in portrait and 1080 × 810 points in landscape (orientation may be reported in the opposite order depending on the current interface orientation).
+
+This tweak must not force either orientation's dimensions. It does not override `UIScreen.bounds`, `UIScreen.nativeBounds`, `UIScreen.scale`, `UIView.frame`, `UIView.bounds`, transforms, content size, or safe-area insets.
+
+## Corner behavior
+
+- SpringBoard: applies a 19-point continuous corner radius to its root window and clips only the visual corners.
+- UIKit: reports a 19-point display-corner trait so applications can respect the rounded display boundary.
+- Both hooks are gated to iPad 9 hardware identifiers only.
+
+The UIKit trait is not a device spoof. It does not change the device model, screen resolution, aspect ratio, orientation, or app compatibility mode. No iPhone 11 / iPhone X screen-size emulation is included.
 
 ## Build
 
-Install [Theos](https://github.com/theos/theos).
+GitHub Actions builds the rootless package on a macOS runner:
 
-Clone the GitHub repository with `git clone https://github.com/ryannair05/Little11.git`.
+```sh
+make clean package FINALPACKAGE=1
+```
 
-Run `make package` and it will compile the deb in ./packages/ directory.
+The resulting `.deb` is uploaded as a workflow artifact after a successful build.
 
-## Info
-Little11 is a fork of [LittleXS by me and binksxela](https://github.com/binksxela/LittleXS).
+## License
 
-Developers are free to modify and use the LittleXS source in their work in accordance with the GNU General Public License.
-
-## Credits
-* VitaTaf | [HomeGesture](https://github.com/VitaTaf/HomeGesture)
-* Andrew Wiik | [LittleX](https://github.com/andrewwiik/LittleX)
-* duraidabdul | [Neptune](https://github.com/duraidabdul/Neptune)
-* SniperGER |  [ProudLock2](https://github.com/SniperGER/ProudLock2) 
- 
-
-*All tweaks drain battery life, which is something that can not be avoided; however, Little11 drains less battery compared to similar tweaks.
+This project retains the upstream Little11 license. See [LICENSE](LICENSE).

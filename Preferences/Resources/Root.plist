@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>title</key>
+    <string>iPad9Round</string>
+    <key>items</key>
+    <array>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>圆角设置</string>
+            <key>footerText</key>
+            <string>调整屏幕圆角半径，范围 0–60 pt。修改后点击下方 Respring 使设置生效。</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSSliderCell</string>
+            <key>defaults</key>
+            <string>com.miku3399.ipad9round</string>
+            <key>key</key>
+            <string>cornerRadius</string>
+            <key>default</key>
+            <real>19</real>
+            <key>min</key>
+            <real>0</real>
+            <key>max</key>
+            <real>60</real>
+            <key>showValue</key>
+            <true/>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSGroupCell</string>
+            <key>label</key>
+            <string>应用设置</string>
+        </dict>
+        <dict>
+            <key>cell</key>
+            <string>PSButtonCell</string>
+            <key>label</key>
+            <string>Respring</string>
+            <key>action</key>
+            <string>respring</string>
+        </dict>
+    </array>
+</dict>
+</plist>
