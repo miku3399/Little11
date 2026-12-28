@@ -1,7 +1,6 @@
 #import <UIKit/UIKit.h>
 #import "DeviceCheck.h"
-
-static CGFloat const kIPad9RoundCornerRadius = 19.0;
+#import "CornerRadius.h"
 
 @interface _UIRootWindow : UIView
 @property (nonatomic, assign, setter=_setContinuousCornerRadius:)
@@ -14,9 +13,7 @@ static CGFloat const kIPad9RoundCornerRadius = 19.0;
 - (void)layoutSubviews {
     %orig;
 
-    // Only clip the visual corners. Never alter bounds, frame, transform,
-    // content scale, safe-area insets, or orientation-dependent geometry.
-    self._continuousCornerRadius = kIPad9RoundCornerRadius;
+    self._continuousCornerRadius = iPad9RoundCurrentRadius();
     self.clipsToBounds = YES;
 }
 %end
