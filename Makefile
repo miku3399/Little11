@@ -16,6 +16,7 @@ BUNDLE_NAME = iPad9RoundPrefs
 iPad9RoundPrefs_FILES = Preferences/iPad9RoundRootListController.m
 iPad9RoundPrefs_INSTALL_PATH = /Library/PreferenceBundles
 iPad9RoundPrefs_PRIVATE_FRAMEWORKS = Preferences
+iPad9RoundPrefs_RESOURCE_DIRS = Preferences/Resources
 iPad9RoundPrefs_CFLAGS = -fobjc-arc
 
 include $(THEOS_MAKE_PATH)/tweak.mk
