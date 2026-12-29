@@ -10,6 +10,12 @@ A minimal rootless jailbreak tweak that adds continuous rounded display-corner b
 - Jailbreak/package manager: Dopamine 3 / Sileo
 - Package format: rootless `.deb`
 
+**Development Notes:**
+- Developed with assistance from GPT and built automatically via GitHub Actions.
+- The author has limited programming knowledge and cannot provide ongoing maintenance or technical support.
+- Originally developed for personal use on the author's own device.
+- Tested and confirmed working on the author's device only. Compatibility with other devices is not guaranteed.
+
 The hardware check runs before hooks are installed. Other devices are left unchanged.
 
 ## Native display geometry
