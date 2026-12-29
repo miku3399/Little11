@@ -1,4 +1,4 @@
-# iPad9Round
+# iPad9RoundCorner
 
 A minimal rootless jailbreak tweak that adds continuous rounded display-corner behavior to the 9th-generation iPad while preserving its native iPad layout geometry.
 
